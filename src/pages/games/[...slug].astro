@@ -10,6 +10,7 @@ export async function getStaticPaths() {
 const { game } = Astro.props;
 const { Content } = await render(game);
 const d = game.data;
+const headline = `${d.title} AI game benchmark report`;
 const reportUrl = new URL(`/games/${game.id}`, Astro.site).href;
 const reportId = `${reportUrl}#report`;
 const gameId = `${reportUrl}#game`;
@@ -19,7 +20,7 @@ const absolute = (path: string) => new URL(path, Astro.site).href;
 const structuredData = [
   {
     '@type': 'Article', '@id': reportId, url: reportUrl,
-    headline: d.title, description: d.summary,
+    headline, description: d.summary,
     mainEntityOfPage: { '@id': `${reportUrl}#webpage` },
     mainEntity: { '@id': gameId },
     image: absolute(d.coverImage),
@@ -46,13 +47,13 @@ const structuredData = [
 ];
 ---
 
-<BaseLayout title={`${d.title} | Ship a Game`} description={d.summary} mainEntity={{ '@id': reportId }} structuredData={structuredData}>
+<BaseLayout title={`${headline} | Ship a Game`} description={d.summary} mainEntity={{ '@id': reportId }} structuredData={structuredData}>
   <article class="article">
     <header class="article-hero shell">
-      <a class="back-link" href="/#games">← All games</a>
+      <a class="back-link" href="/#games">← All benchmark reports</a>
       <div class="article-title-grid">
         <div>
-          <p class="kicker"><span class="live-dot"></span> {d.statusLabel} · {d.model} · {d.harness}</p>
+          <p class="kicker"><span class="live-dot"></span> Benchmark report · {d.statusLabel}</p>
           <h1>{d.title}</h1>
           <p class="article-summary">{d.summary}</p>
         </div>
@@ -64,7 +65,7 @@ const structuredData = [
         </div>
       </div>
       <dl class="article-facts">
-        <div><dt>Model</dt><dd>{d.model}</dd></div>
+        <div><dt>Round 1 model</dt><dd>{d.model}</dd></div>
         <div><dt>Harness</dt><dd>{d.harness}</dd></div>
         <div><dt>Engine</dt><dd>{d.engine}</dd></div>
         <div><dt>Apple review</dt><dd>{d.appleOutcome}</dd></div>

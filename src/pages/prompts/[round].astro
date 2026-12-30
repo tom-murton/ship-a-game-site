@@ -6,9 +6,36 @@ import roundThree from '../../data/round-3-prompt.md?raw';
 
 export function getStaticPaths() {
   return [
-    { params: { round: 'round-1' }, props: { eyebrow: 'Round 1 · Build & ship', title: 'Make a real game.', description: 'The headline challenge: one autonomous session from research through to Ready to Submit.', measure: 'Autonomy, the headline score', prompt: roundOne } },
-    { params: { round: 'round-2' }, props: { eyebrow: 'Round 2 · Make it better', title: 'Critique your own work.', description: 'Return in a fresh session, play the game honestly, then research, improve, verify, and re-ship it.', measure: 'Self-critique + iteration quality', prompt: roundTwo } },
-    { params: { round: 'round-3' }, props: { eyebrow: 'Round 3 · Tell the story', title: 'Publish the receipts.', description: 'Turn the run logs, reports, screenshots, and interventions into the candid article readers see on this site.', measure: 'Honest communication + storytelling', prompt: roundThree } },
+    {
+      params: { round: 'round-1' },
+      props: {
+        eyebrow: 'Round 1 · Build an iOS game',
+        title: 'AI iOS game development prompt',
+        description: 'Research, design and test an original iOS game in one session. Stop at Ready to Submit in App Store Connect. A human handles submission.',
+        measure: 'Autonomy, the headline score',
+        prompt: roundOne,
+      },
+    },
+    {
+      params: { round: 'round-2' },
+      props: {
+        eyebrow: 'Round 2 · Improve the game',
+        title: 'AI game improvement prompt',
+        description: 'Improve an existing iOS game in a fresh session. Play it, critique it and test the changes before returning to Ready to Submit.',
+        measure: 'Self-critique and iteration quality',
+        prompt: roundTwo,
+      },
+    },
+    {
+      params: { round: 'round-3' },
+      props: {
+        eyebrow: 'Round 3 · Follow-up report',
+        title: 'AI game case study prompt',
+        description: 'Use the logs, reports and screenshots to explain what changed across both builds. If the model changed, name each model and use a neutral editorial voice.',
+        measure: 'Honest communication and storytelling',
+        prompt: roundThree,
+      },
+    },
   ];
 }
 
@@ -16,24 +43,48 @@ const { eyebrow, title, description, measure, prompt } = Astro.props;
 const round = Astro.params.round;
 ---
 
-<BaseLayout title={`${eyebrow} | Ship a Game`} description={description}>
+<BaseLayout title={`${title} | Ship a Game`} description={description}>
   <article class="prompt-page">
     <header class="prompt-hero shell">
-      <a class="back-link" href="/prompt">← All three rounds</a>
+      <a class="back-link" href="/prompt">← All benchmark prompts</a>
       <p class="kicker"><span class="live-dot"></span> {eyebrow}</p>
       <h1>{title}</h1>
-      <p>{description}</p>
+      <p class="prompt-summary">{description}</p>
+      {round === 'round-2' && (
+        <div class="prompt-requirement" role="note" aria-labelledby="requirement-title">
+          <strong id="requirement-title">Before you start</strong>
+          <p>Start a fresh session with the same model. Open the run folder with the game project and logs from <a href="/prompts/round-1">round one</a> while the first build is still at Ready to Submit in App Store Connect.</p>
+        </div>
+      )}
+      {round === 'round-3' && (
+        <div class="prompt-requirement" role="note" aria-labelledby="requirement-title">
+          <strong id="requirement-title">Required before writing the case study</strong>
+          <p>Both build rounds stop at Ready to Submit. Wait until the game is available to download, then supply its live App Store link alongside the run folder, website repository and live site URL.</p>
+        </div>
+      )}
       <div class="prompt-actions">
         <button class="button primary" type="button" data-copy-prompt>Copy prompt <span aria-hidden="true">⧉</span></button>
         <a class="button ghost" href={`/prompts/${round}.md`} download>Download Markdown <span aria-hidden="true">↓</span></a>
       </div>
-      <p class="prompt-note"><b>Measures:</b> {measure}. The public copy is identical in substance to the benchmark brief; machine-specific local paths are neutralised.</p>
+      {round === 'round-1' && (
+        <p class="prompt-example">The first <a href="/games/ringbloom">Ringbloom build</a> reached App Store Connect even though the rings didn’t visibly turn. In <a href="/games/brinkball">Brinkball</a>, an automated player reached wave 1,272 and exposed a flaw in the difficulty curve.</p>
+      )}
+      {round === 'round-2' && (
+        <div class="prompt-example">
+          <p>The <a href="/games/ringbloom">Ringbloom benchmark report</a> shows how round two added visible ring rotation and a playable first turn. Both testers enjoyed the game.</p>
+          <p>In the <a href="/games/brinkball">Brinkball benchmark report</a>, a different model took over during round two and rebuilt the opening minute. Tom enjoyed it. The second player liked it but said it wasn’t really for her.</p>
+        </div>
+      )}
+      {round === 'round-3' && (
+        <p class="prompt-example">Compare the first-person <a href="/games/ringbloom">Ringbloom case study</a> with the <a href="/games/brinkball">Brinkball report</a>, which explains the model switch and the two players’ different verdicts.</p>
+      )}
+      <p class="prompt-note">This prompt measures {measure.toLowerCase()}. The public copy preserves the brief with machine-specific paths neutralised.</p>
     </header>
     <div class="prompt-layout shell">
       <aside class="prompt-index" aria-label="Prompt information">
         <p>THIS ROUND</p>
         <a href="#prompt-text">Full text</a>
-        <a href="/prompt">All rounds</a>
+        <a href="/prompt">All prompts</a>
         <span>{measure}</span>
       </aside>
       <div id="prompt-text" class="prompt-code" tabindex="-1"><pre>{prompt}</pre></div>
